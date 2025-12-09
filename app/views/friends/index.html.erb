@@ -1,0 +1,46 @@
+<p style="color: green"></p>
+
+<% if user_signed_in? %>
+
+<% content_for :title, "Friends" %>
+
+<div id="friends">
+  <table class="table table-striped table-bordered table-hover">
+    <thead class="thead-dark">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Instagram</th>
+        <th colspan="1"></th>
+      </tr>
+    </thead>
+     
+    <tbody>
+      <% @friends.each do |friend| %>
+        <% if friend.user == current_user %>
+          <tr id="<%= dom_id friend %>">
+            <td>
+              <%= link_to friend.first_name + " " + friend.last_name, friend %> 
+            <td><%= friend.email %></td>
+            <td><%= friend.phone %></td>
+            <td><%= friend.instagram %></td>
+            <td>
+              <%= link_to "Delete", friend, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" }, class: "btn btn-outline-danger btn-sm" %>
+            </td>
+          </tr>
+        <% end %>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<%= link_to "New friend", new_friend_path, class: "btn btn-secondary"%>
+
+
+<% else %>
+<h1>Hello!</h1>
+<p>Please sign in</p>
+
+
+<% end %>
